@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-jenkins
+  labels:
+    app: hello-jenkins
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-jenkins
+  template:
+    metadata:
+      labels:
+        app: hello-jenkins
+    spec:
+      containers:
+        - name: hello-jenkins
+          image: sit28/hello-jenkins:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
